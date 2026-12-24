@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Get URLs",
+  "version": "1.0",
+  "description": "Export tab titles + URLs (active tabs, current window, all windows, incognito) to a file named with date, time and profile.",
+  "incognito": "spanning",
+  "permissions": ["tabs", "downloads", "storage"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "action": {
+    "default_title": "Get URLs",
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "images/icon-16.png",
+      "32": "images/icon-32.png",
+      "48": "images/icon-48.png",
+      "128": "images/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "images/icon-16.png",
+    "32": "images/icon-32.png",
+    "48": "images/icon-48.png",
+    "128": "images/icon-128.png"
+  },
+  "commands": {
+    "_execute_action": {
+      "suggested_key": { "default": "Ctrl+Shift+U" }
+    }
+  }
+}

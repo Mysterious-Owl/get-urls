@@ -1,0 +1,57 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>Get URLs</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <h1>Get URLs</h1>
+
+  <section>
+    <div class="label">Which tabs</div>
+    <label><input type="radio" name="scope" value="active"> Active tab of every window</label>
+    <label><input type="radio" name="scope" value="current" checked> All tabs in current window</label>
+    <label><input type="radio" name="scope" value="normal"> All normal windows</label>
+    <label><input type="radio" name="scope" value="incognito"> Incognito windows only</label>
+    <label><input type="radio" name="scope" value="all"> Everything in this profile (normal + incognito)</label>
+    <div id="incogNote" class="note" hidden>
+      Incognito access is off. Enable it: chrome://extensions → Get URLs → Details → “Allow in Incognito”.
+    </div>
+  </section>
+
+  <section class="grid">
+    <label>Profile name
+      <input id="profile" type="text" placeholder="e.g. Work">
+    </label>
+    <label>Format
+      <select id="format">
+        <option value="txt">Text (.txt)</option>
+        <option value="md">Markdown (.md)</option>
+        <option value="csv">CSV (.csv)</option>
+        <option value="json">JSON (.json)</option>
+        <option value="html">HTML bookmarks (.html)</option>
+      </select>
+    </label>
+    <label class="wide">Subfolder in Downloads (optional)
+      <input id="folder" type="text" placeholder="e.g. TabExports">
+    </label>
+    <label class="wide">File name
+      <input id="filename" type="text">
+    </label>
+    <label class="check wide"><input id="saveAs" type="checkbox" checked> Ask where to save (Save As dialog)</label>
+    <label class="check wide"><input id="skipInternal" type="checkbox"> Skip chrome:// and extension pages</label>
+  </section>
+
+  <div id="summary" class="summary"></div>
+  <textarea id="preview" readonly spellcheck="false"></textarea>
+
+  <div class="buttons">
+    <button id="copy">Copy</button>
+    <button id="save" class="primary">Save</button>
+  </div>
+  <div id="status" class="status"></div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

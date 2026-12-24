@@ -1,0 +1,38 @@
+:root {
+  --bg: #fff; --fg: #1f2328; --muted: #656d76; --border: #d0d7de;
+  --accent: #1a73e8; --accent-fg: #fff; --field: #f6f8fa; --warn: #9a6700; --warn-bg: #fff8c5;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #202124; --fg: #e8eaed; --muted: #9aa0a6; --border: #3c4043;
+    --accent: #8ab4f8; --accent-fg: #202124; --field: #2b2c2f; --warn: #f2cc60; --warn-bg: #3b2f00;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  width: 420px; margin: 0; padding: 12px 14px;
+  font: 13px/1.4 system-ui, "Segoe UI", sans-serif; background: var(--bg); color: var(--fg);
+}
+h1 { font-size: 15px; margin: 0 0 10px; }
+section { margin-bottom: 10px; }
+.label { font-weight: 600; margin-bottom: 4px; }
+section > label { display: block; padding: 2px 0; cursor: pointer; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.grid label { display: flex; flex-direction: column; gap: 3px; color: var(--muted); font-size: 12px; }
+.grid .wide { grid-column: 1 / -1; }
+.grid .check { flex-direction: row; align-items: center; gap: 6px; color: var(--fg); font-size: 13px; }
+input[type=text], select, textarea {
+  font: inherit; color: var(--fg); background: var(--field);
+  border: 1px solid var(--border); border-radius: 6px; padding: 5px 7px; width: 100%;
+}
+textarea { height: 150px; resize: vertical; font: 11px/1.35 Consolas, monospace; white-space: pre; }
+.note { margin-top: 6px; padding: 6px 8px; border-radius: 6px; background: var(--warn-bg); color: var(--warn); font-size: 12px; }
+.summary { color: var(--muted); font-size: 12px; margin-bottom: 4px; }
+.buttons { display: flex; gap: 8px; justify-content: flex-end; margin-top: 8px; }
+button {
+  font: inherit; padding: 6px 14px; border-radius: 6px; cursor: pointer;
+  border: 1px solid var(--border); background: var(--field); color: var(--fg);
+}
+button.primary { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); font-weight: 600; }
+button:disabled { opacity: .5; cursor: default; }
+.status { min-height: 18px; margin-top: 6px; font-size: 12px; color: var(--muted); text-align: right; }
